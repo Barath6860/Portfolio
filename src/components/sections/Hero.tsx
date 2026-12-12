@@ -1,61 +1,38 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { scrollToSection } from "@/lib/utils";
-import { useFinePointer, usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { buttonClass } from "@/components/ui/Button";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { RotatingText } from "@/components/interactive/RotatingText";
-import { Ambient, SignalWave } from "@/components/visuals/Ambient";
-import { BrainNetwork } from "@/components/visuals/BrainNetwork";
-import { Orbits } from "@/components/visuals/Orbits";
+import { Ambient } from "@/components/visuals/Ambient";
 
 /*
  * Entrance choreography (CSS, so it plays before hydration):
- * ambient 0ms → status 500 → label 650 → name 760 → headline 960/1100 →
- * descriptor 1280 → text 1400 → CTAs 1540/1640/1740 → visual 900 (draws until ~3.5s)
+ * The opening screen starts clearing as the hero copy and portrait enter.
  */
 const at = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-function HeroVisual() {
-  const reduce = usePrefersReducedMotion();
-  const fine = useFinePointer();
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 40, damping: 18 });
-  const sy = useSpring(py, { stiffness: 40, damping: 18 });
-  const rotateY = useTransform(sx, [-1, 1], [-7, 7]);
-  const rotateX = useTransform(sy, [-1, 1], [6, -6]);
-  const interactive = fine && !reduce;
-
+function HeroPortrait() {
   return (
-    <div
-      className="animate-fade-in relative mx-auto w-full max-w-[34rem] [perspective:1200px]"
-      style={at(900)}
-      onPointerMove={(e) => {
-        if (!interactive) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        px.set(((e.clientX - r.left) / r.width) * 2 - 1);
-        py.set(((e.clientY - r.top) / r.height) * 2 - 1);
-      }}
-      onPointerLeave={() => {
-        px.set(0);
-        py.set(0);
-      }}
-    >
-      <motion.div style={interactive ? { rotateX, rotateY } : undefined} className="relative [transform-style:preserve-3d]">
-        <div aria-hidden="true" className="absolute inset-[8%] -z-10 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_68%)] blur-2xl" />
-        <Orbits />
-        <BrainNetwork
-          immediate
-          delay={1}
-          title="Abstract animated brain-connectivity network inspired by TrustScan"
-        />
-      </motion.div>
-      <SignalWave className="mt-2 h-10 w-full" />
-    </div>
+    <figure className="animate-rise relative isolate mx-auto w-full max-w-[20rem] text-center lg:max-w-[22.5rem]" style={at(600)}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-[8%] -z-10 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)]" />
+      <Image
+        src="/barath-raj-portrait-outdoors.jpeg"
+        alt={`Portrait of ${profile.name}`}
+        width={960}
+        height={1280}
+        sizes="(min-width: 1024px) 360px, (min-width: 360px) 320px, calc(100vw - 40px)"
+        preload
+        className="hero-portrait h-auto w-full rounded-2xl"
+      />
+      <figcaption className="mt-4">
+        <p className="font-display text-xl font-semibold tracking-wide text-fg sm:text-2xl">{profile.displayName}</p>
+        <p className="mt-1 text-sm text-muted">{profile.subRole}</p>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -84,7 +61,7 @@ export function Hero() {
           <h1 id="hero-name" className="mt-4 overflow-hidden pb-2">
             <span
               className="animate-mask-up block font-display text-[2.7rem] leading-[1] font-semibold tracking-[-0.03em] text-accent drop-shadow-[0_0_28px_var(--glow)] sm:text-6xl lg:text-7xl"
-              style={at(760)}
+              style={at(620)}
             >
               {profile.displayName}
             </span>
@@ -93,19 +70,19 @@ export function Hero() {
           <p className="mt-5 font-display text-2xl leading-[1.15] font-medium tracking-tight text-silver sm:text-3xl lg:text-[2.15rem]">
             {profile.headlineLines.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
-                <span className={`animate-mask-up block ${i === 1 ? "text-gradient" : ""}`} style={at(960 + i * 140)}>
+                <span className={`animate-mask-up block ${i === 1 ? "text-gradient" : ""}`} style={at(700 + i * 85)}>
                   {line}
                 </span>
               </span>
             ))}
           </p>
 
-          <p className="animate-rise mt-6 font-mono text-sm text-muted" style={at(1280)}>
+          <p className="animate-rise mt-6 font-mono text-sm text-muted" style={at(820)}>
             <span className="text-subtle">{"> "}</span>
             <RotatingText items={profile.descriptors} />
           </p>
 
-          <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg" style={at(1400)}>
+          <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg" style={at(875)}>
             {profile.summary}
           </p>
 
@@ -117,12 +94,12 @@ export function Hero() {
                 scrollToSection("projects");
               }}
               className={buttonClass("primary", "animate-rise px-6")}
-              style={at(1540)}
+              style={at(940)}
             >
               Explore My Work
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </a>
-            <a href={profile.github.url} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "animate-rise px-6")} style={at(1640)}>
+            <a href={profile.github.url} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "animate-rise px-6")} style={at(985)}>
               <GitHubIcon className="size-4" />
               GitHub Profile
             </a>
@@ -131,7 +108,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="animate-rise group inline-flex min-h-11 items-center justify-center gap-2 px-3 text-sm text-muted transition-colors hover:text-fg sm:justify-start"
-              style={at(1740)}
+              style={at(1030)}
             >
               <LinkedInIcon className="size-4 transition-colors group-hover:text-accent" />
               Connect on LinkedIn
@@ -141,7 +118,7 @@ export function Hero() {
         </div>
 
         <div className="min-w-0">
-          <HeroVisual />
+          <HeroPortrait />
         </div>
       </div>
 
@@ -152,7 +129,7 @@ export function Hero() {
           scrollToSection("about");
         }}
         className="animate-fade-in absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-subtle transition-colors hover:text-fg md:flex"
-        style={at(2400)}
+        style={at(1120)}
         aria-label="Scroll to About section"
       >
         <span className="flex h-9 w-5 justify-center rounded-full border border-line-strong pt-1.5">

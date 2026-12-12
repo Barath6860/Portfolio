@@ -7,7 +7,7 @@ import { onOpenProject } from "@/lib/events";
 import { EASE, viewportOnce } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectModal } from "@/components/interactive/ProjectModal";
-import { TrustScanCaseStudy } from "@/components/trustscan/TrustScanCaseStudy";
+import { EventGuardCaseStudy } from "@/components/eventguard/EventGuardCaseStudy";
 import { DocTranslateCaseStudy } from "@/components/doctranslate/DocTranslateCaseStudy";
 import { ProjectCard } from "./ProjectCard";
 
@@ -35,7 +35,7 @@ function MoreProjects() {
       <SectionHeading
         eyebrow="More projects"
         title="Supporting work"
-        description="Smaller projects in productivity and time-series forecasting."
+        description="Projects in adaptive assessment and time-series forecasting."
         className="!mb-10"
       />
       <motion.ul
@@ -68,9 +68,9 @@ export function ProjectsSection() {
               Engineering stories, <span className="text-gradient">told through real projects</span>
             </>
           }
-          description="Two flagship builds — a bias-aware neuroimaging research framework and a privacy-aware document app — plus supporting work."
+          className="!mb-8 md:!mb-10"
         />
-        <TrustScanCaseStudy />
+        <EventGuardCaseStudy />
         <Divider />
         <DocTranslateCaseStudy />
         <Divider />

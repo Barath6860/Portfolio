@@ -114,6 +114,32 @@ body {
   outline: none;
 }
 
+.site-navbar {
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg-elevated);
+  transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.site-navbar[data-scrolled="true"] {
+  box-shadow: 0 8px 28px -20px rgb(0 0 0 / 0.5);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-navbar {
+    background-color: color-mix(in srgb, var(--bg-elevated) 64%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .site-navbar[data-scrolled="true"] {
+    background-color: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+  }
+
+  .site-navbar[data-menu-open="true"] {
+    background-color: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Reusable surfaces and decoration
    ------------------------------------------------------------------------- */
@@ -267,14 +293,168 @@ body {
 .animate-scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
 .animate-doc-travel { animation: doc-travel 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
 
+/* The opening screen is decorative and releases independently of hydration. */
+.site-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, var(--glow), transparent 50%),
+      var(--bg);
+    animation: intro-exit 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html:has(:target) .site-intro,
+  body:focus-within .site-intro {
+    display: none;
+  }
+
+  .site-intro-lockup {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    animation: intro-arrive 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-intro-mark {
+    position: relative;
+    display: grid;
+    width: 4.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 36px var(--glow);
+    font: 600 1.45rem var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  .site-intro-mark::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 1px solid transparent;
+    border-top-color: var(--accent);
+    border-right-color: var(--accent-2);
+    border-radius: 50%;
+    animation: intro-ring 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-intro-track {
+    width: 5rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line-strong);
+  }
+
+  .site-intro-track::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    animation: intro-sweep 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-portrait {
+    animation: portrait-reveal 850ms 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    box-shadow: 0 18px 45px -27px var(--glow);
+  }
+
+  @supports (animation-timeline: view()) {
+    .feature-grid > li {
+      animation: feature-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes intro-exit {
+  0%, 48% { opacity: 1; visibility: visible; }
+  99% { visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes intro-arrive {
+  from { opacity: 0; transform: translateY(9px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-ring {
+  from { transform: rotate(-110deg); }
+  to { transform: rotate(140deg); }
+}
+
+@keyframes intro-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(230%); }
+}
+
+@keyframes portrait-reveal {
+  from { clip-path: inset(8% 5% 8% 5% round 1.5rem); }
+  to { clip-path: inset(0 round 1rem); }
+}
+
+@keyframes feature-arrive {
+  from { opacity: 0.72; translate: 0 12px; }
+  to { opacity: 1; translate: none; }
+}
+
+.card-interaction {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 360ms ease;
+}
+
+.card-interaction:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+}
+
+.project-art {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interaction:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 31%, var(--line));
+    box-shadow: var(--shadow), 0 20px 38px -29px var(--glow);
+  }
+
+  .card-interaction:hover .project-art {
+    transform: scale(1.045);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Reduced motion: no ambient loops, no parallax; entrances finish immediately. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  .card-interaction:hover,
+  .card-interaction:hover .project-art { transform: none; }
   .animate-particle, .animate-grid-sweep, .animate-doc-travel { display: none; }
 }
 

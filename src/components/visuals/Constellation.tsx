@@ -7,6 +7,7 @@ type Star = { x: number; y: number; vx: number; vy: number; r: number; depth: nu
 const LINK_RADIUS = 190; // stars within this distance of the pointer join the constellation
 const LINK_DIST = 130; // max length of a star-to-star line
 const MAX_LINKED = 9;
+const DRIFT_RANGE = 0.105;
 
 function readColor(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#00f5a0";
@@ -39,8 +40,8 @@ export function Constellation() {
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.08,
-        vy: (Math.random() - 0.5) * 0.08,
+        vx: (Math.random() - 0.5) * DRIFT_RANGE,
+        vy: (Math.random() - 0.5) * DRIFT_RANGE,
         r: 0.5 + Math.random() * 1.1,
         depth: 0.04 + Math.random() * 0.22,
         cross: Math.random() < 0.12,

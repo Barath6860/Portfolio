@@ -35,7 +35,7 @@ const headline = ["Let's turn the next idea", "into something real."];
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden py-28 md:py-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden pt-8 pb-28 md:pt-10 md:pb-40">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_70%,#000_30%,transparent_100%)]" />
         <div className="animate-breathe absolute bottom-0 left-1/2 h-[32rem] w-[64rem] max-w-[200vw] -translate-x-1/2 translate-y-1/3 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]" />
@@ -56,7 +56,7 @@ export function Contact() {
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
                   className={i === 1 ? "text-gradient block" : "block"}
-                  variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.05, delay: 0.1 + i * 0.14, ease: EASE } } }}
+                  variants={{ hidden: { y: 8 }, show: { y: 0, transition: { duration: 0.65, delay: i * 0.08, ease: EASE } } }}
                 >
                   {line}
                 </motion.span>

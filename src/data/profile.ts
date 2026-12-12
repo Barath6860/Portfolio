@@ -16,17 +16,18 @@ export const profile = {
   initials: "BR",
   label: "Computer Science Engineering",
   role: "Computer Science Engineering Student",
-  subRole: "Aspiring Software Developer",
+  subRole: "Software Developer",
   headline: "Building software with clarity, trust, and purpose.",
   headlineLines: ["Building software with", "clarity, trust, and purpose."],
   summary:
-    "I'm a Computer Science Engineering student who enjoys building practical applications, exploring intelligent systems, and turning technical ideas into usable software.",
+    "I'm a Computer Science Engineering student building backend systems and full-stack applications, with a focus on API reliability and applied machine learning.",
   descriptors: [
     "Software Development",
-    "Building Trust-Aware Systems",
+    "Backend Engineering",
+    "API Reliability",
     "Privacy-Aware Applications",
     "Data & Problem-Solving",
-    "Learning Through Projects",
+    "Applied Machine Learning",
   ],
   interests: [
     "Software engineering",
@@ -63,11 +64,11 @@ export const socialLinks: SocialLink[] = [
 export const about = {
   intro: [
     "I'm a Computer Science Engineering student who learns by implementing. I like taking a technical idea — a research question, a messy workflow, a data problem — and turning it into software that someone can actually use and understand.",
-    "My strongest projects sit where software engineering meets intelligent systems: a bias-aware framework that decides when fMRI-based outputs are reliable enough to release, and a privacy-aware document translation application. Both taught me that how a system explains itself matters as much as what it computes.",
+    "I built EventGuard to explore how distributed APIs handle retries, ambiguous timeouts and duplicate delivery. I also built DocTranslate Enterprise, a full-stack document translation application that masks sensitive data and keeps batch processing visible.",
   ],
   programming: ["Python", "Java", "C", "JavaScript"],
-  focusAreas: ["Software engineering", "Symbolic AI & expert systems", "Data analysis"],
-  learningGoals: ["Data Structures & Algorithms", "Software architecture", "Explainable, trustworthy systems"],
+  focusAreas: ["Backend engineering", "Full-stack development", "Intelligent monitoring"],
+  learningGoals: ["Data Structures & Algorithms", "Distributed Systems", "System Design"],
   principles: [
     { title: "Understand the problem.", body: "Before choosing tools, get clear on who the software is for and what would actually help them." },
     { title: "Build practical solutions.", body: "Prefer a working, well-scoped version over an impressive idea that never runs." },
@@ -87,6 +88,6 @@ export const navItems = [
 ] as const;
 
 /** Sub-sections inside Projects that can be navigated to directly. */
-export const projectAnchors = ["trustscan", "doctranslate", "more-projects"] as const;
+export const projectAnchors = ["eventguard", "doctranslate", "more-projects"] as const;
 
 export type SectionId = (typeof navItems)[number]["id"] | (typeof projectAnchors)[number];

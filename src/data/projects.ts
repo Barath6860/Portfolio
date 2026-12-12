@@ -1,59 +1,14 @@
-/**
- * Project content. Visual components read from here — edit text, links and
- * figures in this file only.
- *
- * - TrustScan content follows the project information document (design and
- *   evaluation plan); no result figures are shown.
- * - Links are only set when the destination has been verified.
- */
-
-const TS_REPO = "https://github.com/Barath6860/TrustScan";
+/** Portfolio project content and verified repository links. */
+const EG_REPO = "https://github.com/Barath6860/EventGuard";
 const DT_REPO = "https://github.com/Barath6860/DocTranslator";
 
-export type Decision = "trusted" | "reviewed" | "withheld";
-
-export const trustscan = {
-  title: "TrustScan",
-  subtitle: "Bias-Aware Abstention for Autism Neuroimaging",
+export const eventguard = {
+  title: "EventGuard",
+  subtitle: "An Intelligent API Resilience Framework for Anomaly Detection and Idempotent Fault Recovery",
   description:
-    "A bias-aware research framework for ASD-related fMRI. It pairs a candidate ASD prediction model with a trust layer — scan quality, calibrated confidence and distribution-shift checks — and withholds outputs that aren't reliable enough to release.",
-  badges: ["ABIDE-I fMRI", "Confidence-aware abstention", "Research prototype", "Python · Streamlit"],
-  links: {
-    repo: TS_REPO,
-    readme: `${TS_REPO}/blob/main/README.md`,
-  },
-  pipeline: [
-    { id: "data", title: "ABIDE-I data", short: "fMRI + ASD/control labels" },
-    { id: "quality", title: "Quality checks", short: "FD, DVARS, SNR, coverage" },
-    { id: "features", title: "Connectivity", short: "AAL atlas features" },
-    { id: "prediction", title: "ASD prediction", short: "Calibrated confidence" },
-    { id: "reliability", title: "Reliability", short: "Quality + distribution shift" },
-    { id: "audit", title: "Trust & audit", short: "Abstention + Deferral Gap" },
-  ],
-  decisions: {
-    trusted: { label: "Trusted", meaning: "Checks pass — released with its confidence and limits." },
-    reviewed: { label: "Reviewed", meaning: "Warnings present — reasons shown for inspection." },
-    withheld: { label: "Withheld", meaning: "Serious concern — no automatic prediction." },
-  } satisfies Record<Decision, { label: string; meaning: string }>,
-
-  /** Deferral Gap definition and the worked example from the project document. */
-  deferralGap: {
-    formula: "|ASD withheld % − control withheld %|",
-    example: { asd: 12, control: 9, gap: 3 },
-  },
-
-  /** Cross-site (leave-one-site-out) evaluation metrics from the project document. */
-  loso: {
-    context: "One site held out at a time; reference statistics come from the rest.",
-    metrics: [
-      { name: "Coverage", meaning: "Scans not withheld" },
-      { name: "Withholding rate", meaning: "Scans assigned Withheld" },
-      { name: "Deferral Gap", meaning: "ASD vs control difference" },
-      { name: "Released risk", meaning: "Error rate of released outputs" },
-    ],
-  },
-
-  note: "Research prototype, not an autism diagnostic system. Model components and thresholds need validation, and a Trusted status is not a guarantee of correctness.",
+    "EventGuard keeps signed webhooks queued through restarts, retries downstream failures and prevents duplicate orders. An authenticated dashboard shows delivery history, circuit status and anomaly alerts.",
+  stack: ["FastAPI", "PostgreSQL", "React", "scikit-learn", "Docker"],
+  links: { repo: EG_REPO, readme: `${EG_REPO}/blob/main/README.md` },
 } as const;
 
 export const doctranslate = {
@@ -88,7 +43,7 @@ export const doctranslate = {
 /* ------------------------------------------------------------------------ */
 
 export type ProjectStatus = "Concept" | "Prototype" | "Hackathon project" | "In progress" | "Completed";
-export type ProjectVisualKind = "lifeledger" | "forecast";
+export type ProjectVisualKind = "assessment" | "forecast";
 
 export type Project = {
   slug: string;
@@ -110,18 +65,22 @@ export type Project = {
 
 export const secondaryProjects: Project[] = [
   {
-    slug: "lifeledger",
-    title: "LifeLedger",
-    subtitle: "Personal Life & Goal Management",
-    summary: "A personal dashboard concept for organising goals, managing tasks and keeping everyday activities structured.",
-    status: "Concept",
-    problem: "Goals, tasks and daily routines tend to scatter across notes, apps and memory, which makes progress hard to see.",
-    solution: "LifeLedger brings them into one dashboard with simple goal and task management and a clear overview.",
-    features: ["Goal organisation", "Task management", "Structured daily activities", "Clear dashboard overview"],
-    tech: ["HTML", "CSS", "JavaScript"],
-    techConfirmed: false,
-    links: { repo: null, demo: null },
-    visual: "lifeledger",
+    slug: "questmindai",
+    title: "QuestMind AI",
+    subtitle: "Adaptive Assessment Platform",
+    summary: "A quiz platform that adapts question difficulty to student responses and uses Gemini to generate questions from topics or study documents.",
+    problem: "Fixed quizzes give every student the same difficulty, and building a question bank from course material takes time.",
+    solution: "The adaptive engine selects the next question from the previous answer. Instructors can generate and review questions, configure exams, and review results.",
+    features: [
+      "Adaptive and fixed exams with difficulty-weighted scoring",
+      "Gemini-assisted question generation from topics and uploaded documents",
+      "Timed assessments with automatic answer saving",
+      "Student performance dashboards and result exports",
+    ],
+    tech: ["Python", "Flask", "MySQL", "Bootstrap", "Gemini API"],
+    techConfirmed: true,
+    links: { repo: "https://github.com/Barath6860/QuestMindAI", demo: null },
+    visual: "assessment",
   },
   {
     slug: "spare-parts-forecasting",

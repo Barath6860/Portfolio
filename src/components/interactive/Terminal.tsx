@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { motion } from "framer-motion";
 import { profile, navItems, projectAnchors } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
-import { doctranslate, secondaryProjects, trustscan } from "@/data/projects";
+import { doctranslate, secondaryProjects, eventguard } from "@/data/projects";
 import { openProject } from "@/lib/events";
 import { toggleTheme } from "@/lib/theme";
 import { cn, openExternal, scrollToSection } from "@/lib/utils";
@@ -80,7 +80,7 @@ const commands: Record<string, Command> = {
     run: () => (
       <div className="grid gap-1">
         <span>
-          <Dim>[flagship]</Dim> <Accent>TrustScan</Accent> <Dim>— {trustscan.subtitle}</Dim>
+          <Dim>[flagship]</Dim> <Accent>EventGuard</Accent> <Dim>— {eventguard.subtitle}</Dim>
         </span>
         <span>
           <Dim>[flagship]</Dim> <Accent>DocTranslate Enterprise</Accent> <Dim>— {doctranslate.subtitle}</Dim>
@@ -90,36 +90,36 @@ const commands: Record<string, Command> = {
             <Dim>[{i + 1}]</Dim> <Accent>{p.title}</Accent> <Dim>— {p.subtitle}</Dim>
           </span>
         ))}
-        <Dim>Run &quot;trustscan&quot;, &quot;doctranslator&quot; or &quot;open &lt;n&gt;&quot;.</Dim>
+        <Dim>Run &quot;eventguard&quot;, &quot;doctranslator&quot; or &quot;open &lt;n&gt;&quot;.</Dim>
       </div>
     ),
   },
   skills: {
-    description: "Technologies I use and am learning",
+    description: "Technologies I use",
     run: () => (
       <div className="grid gap-1">
         {skillCategories.map((c) => (
           <span key={c.id}>
             <Accent>{c.label.padEnd(28, " ")}</Accent>
-            <span className={c.id === "learning" ? "text-accent-2" : undefined}>{c.skills.map((s) => s.name).join(" · ")}</span>
+            <span>{c.skills.map((s) => s.name).join(" · ")}</span>
           </span>
         ))}
       </div>
     ),
   },
-  trustscan: {
-    description: "Flagship: bias-aware abstention for fMRI",
+  eventguard: {
+    description: "Flagship: resilient webhook delivery and anomaly detection",
     run: () => {
-      scrollToSection("trustscan");
+      scrollToSection("eventguard");
       return (
         <div className="grid gap-1">
           <span>
-            <Accent>TrustScan</Accent> — {trustscan.subtitle}
+            <Accent>EventGuard</Accent> — {eventguard.subtitle}
           </span>
-          <span className="text-muted">Trusted / Reviewed / Withheld · Deferral Gap audit · not a diagnostic tool.</span>
-          <span className="text-muted">Leave-one-site-out (n = 1,035): coverage 97.6%, ASD vs control deferral gap 0.3%.</span>
+          <span className="text-muted">Signed intake, durable delivery and destination-scoped recovery.</span>
+          <span className="text-muted">Reproducible local prototype with an authenticated operational dashboard.</span>
           <span>
-            Source: <Ext href={trustscan.links.repo}>{trustscan.links.repo.replace("https://", "")}</Ext>
+            Source: <Ext href={eventguard.links.repo}>{eventguard.links.repo.replace("https://", "")}</Ext>
           </span>
         </div>
       );
@@ -219,11 +219,11 @@ function suggest(name: string): string | null {
 const intro: Array<[string, string]> = [
   ["whoami", profile.name],
   ["role", `${profile.role} · ${profile.subRole}`],
-  ["flagship", "TrustScan · DocTranslate Enterprise"],
+  ["flagship", "EventGuard · DocTranslate Enterprise"],
   ["philosophy", profile.philosophy],
 ];
 
-const quickCommands = ["help", "whoami", "projects", "trustscan", "skills", "email", "clear"];
+const quickCommands = ["help", "whoami", "projects", "eventguard", "skills", "email", "clear"];
 
 function Prompt() {
   return (
@@ -382,7 +382,7 @@ export function Terminal({ className }: { className?: string }) {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 + intro.length * 0.35 }}
             >
-              Type <Accent>help</Accent> to explore. Try <Accent>trustscan</Accent> or <Accent>projects</Accent>.
+              Type <Accent>help</Accent> to explore. Try <Accent>eventguard</Accent> or <Accent>projects</Accent>.
             </motion.p>
           </div>
         ) : null}

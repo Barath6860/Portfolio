@@ -11,15 +11,24 @@ import {
   siPython,
   siScikitlearn,
   siStreamlit,
+  siReact,
+  siVite,
+  siFastapi,
+  siSqlalchemy,
+  siPydantic,
+  siPostgresql,
+  siDocker,
+  siPytest,
+  siPostman,
+  siNginx,
   type SimpleIcon,
 } from "simple-icons";
-import { BarChart3, Binary, Code2, GitFork, Network, type LucideIcon } from "lucide-react";
+import { Blocks, Braces, ChartScatter, Code2, Database, Layers, Radio, Server, type LucideIcon } from "lucide-react";
 import type { SkillIconKey } from "@/data/skills";
 
 /*
  * Brand logos come from Simple Icons. Java (OpenJDK mark used instead) and
- * VS Code are not distributed by Simple Icons for trademark reasons, so VS Code
- * and the learning topics use Lucide glyphs.
+ * VS Code uses a Lucide glyph.
  */
 const brandIcons: Partial<Record<SkillIconKey, SimpleIcon>> = {
   python: siPython,
@@ -34,14 +43,27 @@ const brandIcons: Partial<Record<SkillIconKey, SimpleIcon>> = {
   streamlit: siStreamlit,
   git: siGit,
   github: siGithub,
+  react: siReact,
+  vite: siVite,
+  fastapi: siFastapi,
+  sqlalchemy: siSqlalchemy,
+  pydantic: siPydantic,
+  postgresql: siPostgresql,
+  docker: siDocker,
+  pytest: siPytest,
+  postman: siPostman,
+  nginx: siNginx,
 };
 
 const glyphIcons: Partial<Record<SkillIconKey, { icon: LucideIcon; color: string }>> = {
   vscode: { icon: Code2, color: "#3b9fe6" },
-  dsa: { icon: Binary, color: "var(--accent)" },
-  symbolic: { icon: GitFork, color: "var(--accent-2)" },
-  data: { icon: BarChart3, color: "var(--teal)" },
-  architecture: { icon: Network, color: "var(--accent)" },
+  api: { icon: Server, color: "var(--accent)" },
+  httpx: { icon: Radio, color: "var(--accent-2)" },
+  sql: { icon: Database, color: "var(--accent)" },
+  alembic: { icon: Layers, color: "var(--accent-2)" },
+  jsonb: { icon: Braces, color: "var(--teal)" },
+  isolation: { icon: ChartScatter, color: "var(--accent-2)" },
+  compose: { icon: Blocks, color: "#258bed" },
 };
 
 /** Very dark brand colours are swapped for the foreground colour so they stay visible on dark surfaces. */

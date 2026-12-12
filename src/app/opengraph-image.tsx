@@ -48,7 +48,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 30, color: "#949cb0", marginTop: 24 }}>{`${profile.role} · ${profile.subRole}`}</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 24, color: "#949cb0", fontFamily: "monospace" }}>
-          {["TrustScan", "DocTranslate Enterprise", "Symbolic AI", "Python"].map((t) => (
+          {["EventGuard", "DocTranslate Enterprise", "API Reliability", "Python"].map((t) => (
             <div key={t} style={{ border: "1px solid rgba(255,255,255,0.15)", borderRadius: 999, padding: "8px 20px" }}>
               {t}
             </div>

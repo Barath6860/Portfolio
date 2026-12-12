@@ -74,10 +74,9 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || menuOpen ? "border-b border-line bg-bg/75 backdrop-blur-xl" : "border-b border-transparent",
-      )}
+      className="site-navbar fixed inset-x-0 top-0 z-50"
+      data-scrolled={scrolled}
+      data-menu-open={menuOpen}
     >
       <a
         href="#main"
@@ -86,19 +85,24 @@ export function Navbar() {
         Skip to content
       </a>
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-6">
-        <ul className="mx-auto hidden items-center gap-1 rounded-full border border-line bg-surface/50 p-1 backdrop-blur md:flex">
+        <ul className="mx-auto hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const isActive = active === item.id;
             return (
               <li key={item.id} className="relative">
                 {isActive ? (
-                  <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-accent/12 ring-1 ring-accent/30" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  <motion.span
+                    aria-hidden="true"
+                    layoutId="nav-active"
+                    className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent shadow-[0_3px_12px_var(--glow)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
                 ) : null}
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => go(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={cn("relative block rounded-full px-3.5 py-1.5 text-sm transition-colors", isActive ? "text-fg" : "text-muted hover:text-fg")}
+                  className={cn("relative block rounded-full px-3.5 py-2 text-sm transition-colors", isActive ? "text-fg" : "text-muted hover:text-fg")}
                 >
                   {item.label}
                 </a>

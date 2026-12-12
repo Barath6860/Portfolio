@@ -34,9 +34,9 @@ export function trackPointer(e: React.PointerEvent<HTMLElement>) {
 /** Compact card for supporting projects; the whole card opens the detail dialog. */
 export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <article onPointerMove={trackPointer} className="card spotlight group flex h-full flex-col overflow-hidden transition-transform duration-500 hover:-translate-y-1">
+    <article onPointerMove={trackPointer} className="card spotlight card-interaction group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/7] overflow-hidden border-b border-line">
-        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
+        <div className="project-art absolute inset-0">
           {project.image ? (
             <Image src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           ) : (

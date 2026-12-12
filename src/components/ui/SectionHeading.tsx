@@ -13,7 +13,7 @@ type Props = {
   className?: string;
 };
 
-/** Eyebrow line draws in, the heading rises out of a mask, the description fades up. */
+/** Keep the title visible while the eyebrow and description animate in. */
 export function SectionHeading({ eyebrow, title, description, id, align = "left", className }: Props) {
   const center = align === "center";
   return (
@@ -31,15 +31,13 @@ export function SectionHeading({ eyebrow, title, description, id, align = "left"
         />
         <motion.span variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.8, delay: 0.15 } } }}>{eyebrow}</motion.span>
       </p>
-      <div className="overflow-hidden pb-1">
-        <motion.h2
-          id={id}
-          className="font-display text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl md:text-5xl"
-          variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1, delay: 0.1, ease: EASE } } }}
-        >
-          {title}
-        </motion.h2>
-      </div>
+      <motion.h2
+        id={id}
+        className="pb-1 font-display text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl md:text-5xl"
+        variants={{ hidden: { y: 8 }, show: { y: 0, transition: { duration: 0.65, ease: EASE } } }}
+      >
+        {title}
+      </motion.h2>
       {description ? (
         <motion.p
           className="mt-5 text-base leading-relaxed text-pretty text-muted md:text-lg"

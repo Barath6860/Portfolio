@@ -1,6 +1,7 @@
 import { profile, socialLinks } from "@/data/profile";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollUI } from "@/components/layout/ScrollUI";
+import { SiteIntro } from "@/components/layout/SiteIntro";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { TechArsenal } from "@/components/sections/TechArsenal";
@@ -27,6 +28,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <SiteIntro />
       <Constellation />
       <ScrollUI />
       <Navbar />

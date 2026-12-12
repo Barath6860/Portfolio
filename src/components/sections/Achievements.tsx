@@ -111,7 +111,7 @@ export function Achievements() {
   const empty = certifications.length === 0 && achievements.length === 0;
 
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="relative py-20 md:py-28">
+    <section id="achievements" aria-labelledby="achievements-title" className="relative pt-20 pb-5 md:pt-28 md:pb-7">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           id="achievements-title"

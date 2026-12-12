@@ -35,33 +35,34 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
 
 const mono = { fontFamily: "var(--font-mono)", fontSize: 8, letterSpacing: 1 } as const;
 
-function LifeLedger() {
+function Assessment() {
+  const levels = ["Easy", "Medium", "Hard"];
+
   return (
-    <Frame label="Illustration: a personal dashboard with goals and a task checklist">
-      <g transform="translate(40 22)">
-        <rect width="320" height="134" rx="10" fill="var(--surface)" stroke="var(--line-strong)" />
-        <rect width="64" height="134" rx="10" fill="var(--surface-2)" />
-        {[0, 1, 2, 3].map((i) => (
-          <rect key={i} x="12" y={18 + i * 18} width={i === 0 ? 40 : 32} height="6" rx="3" fill={i === 0 ? "var(--accent)" : "var(--muted)"} fillOpacity={i === 0 ? 0.8 : 0.35} />
-        ))}
-        <text x="80" y="22" fill="var(--subtle)" style={mono}>TODAY</text>
-        {[true, true, false, false].map((done, i) => (
-          <g key={i} transform={`translate(80 ${34 + i * 22})`}>
-            <rect width="12" height="12" rx="3" fill={done ? "var(--accent)" : "none"} stroke={done ? "var(--accent)" : "var(--line-strong)"} />
-            {done ? <path d="M3 6.5l2 2 4-5" fill="none" stroke="var(--accent-ink)" strokeWidth="1.6" /> : null}
-            <rect x="20" y="3" width={[90, 70, 100, 60][i]} height="6" rx="3" fill="var(--muted)" fillOpacity={done ? 0.2 : 0.4} />
-          </g>
-        ))}
-        <text x="232" y="22" fill="var(--subtle)" style={mono}>GOALS</text>
-        <g transform="translate(262 66)">
-          <circle r="26" fill="none" stroke="var(--line-strong)" strokeWidth="6" />
-          <circle r="26" fill="none" stroke="var(--accent-2)" strokeWidth="6" strokeDasharray="100 200" strokeLinecap="round" transform="rotate(-90)" />
-          <circle r="14" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="4" strokeDasharray="50 100" strokeLinecap="round" transform="rotate(-90)" />
+    <Frame label="Illustration: an assessment that adapts question difficulty based on student responses">
+      <rect x="34" y="24" width="332" height="127" rx="12" fill="var(--surface)" stroke="var(--line-strong)" />
+      <text x="51" y="48" fill="var(--accent)" style={mono}>ADAPTIVE ASSESSMENT</text>
+      <path d="M51 57H349" stroke="var(--line)" />
+      <rect x="51" y="69" width="147" height="7" rx="3.5" fill="var(--muted)" fillOpacity=".36" />
+      {[91, 110, 129].map((y, index) => (
+        <g key={y}>
+          <circle cx="57" cy={y} r="4.5" fill={index === 1 ? "var(--accent)" : "none"} stroke={index === 1 ? "var(--accent)" : "var(--line-strong)"} />
+          <path d={`M71 ${y}h${[90, 112, 76][index]}`} stroke={index === 1 ? "var(--accent)" : "var(--muted)"} strokeOpacity={index === 1 ? ".75" : ".37"} strokeWidth="4" strokeLinecap="round" />
         </g>
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <rect key={i} x={232 + i * 10} y={118 - [10, 16, 8, 20, 14, 18, 12][i]} width="6" height={[10, 16, 8, 20, 14, 18, 12][i]} rx="2" fill="var(--accent)" fillOpacity="0.5" />
-        ))}
-      </g>
+      ))}
+      <path d="M213 68V136" stroke="var(--line)" />
+      <text x="231" y="77" fill="var(--muted)" style={mono}>DIFFICULTY</text>
+      <path d="M239 107L282 106 330 95" fill="none" stroke="var(--accent-2)" strokeWidth="1.6" strokeDasharray="3 3" />
+      {levels.map((level, index) => {
+        const x = [239, 282, 330][index];
+        const y = [107, 106, 95][index];
+        return (
+          <g key={level}>
+            <circle cx={x} cy={y} r={index === 1 ? "5" : "3"} fill={index === 1 ? "var(--accent)" : "var(--surface)"} stroke="var(--accent)" />
+            <text x={x} y="129" textAnchor="middle" fill={index === 1 ? "var(--accent)" : "var(--muted)"} style={{ ...mono, letterSpacing: 0 }}>{level}</text>
+          </g>
+        );
+      })}
     </Frame>
   );
 }
@@ -91,7 +92,7 @@ function Forecast() {
 }
 
 const visuals: Record<Kind, () => React.ReactElement> = {
-  lifeledger: LifeLedger,
+  assessment: Assessment,
   forecast: Forecast,
 };
 

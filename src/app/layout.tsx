@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const title = `${profile.name} — Software Developer Portfolio`;
 const description =
-  "Barath Raj S P is a Computer Science Engineering student building trustworthy, practical software — including TrustScan, a bias-aware abstention framework for autism neuroimaging research, and DocTranslate Enterprise, a privacy-aware document translation app.";
+  "Barath Raj S P is a Computer Science Engineering student and software developer building reliable backend systems and full-stack applications, including EventGuard for resilient webhook delivery and DocTranslate Enterprise for privacy-aware document translation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   applicationName: `${profile.name} Portfolio`,
   authors: [{ name: profile.name, url: profile.github.url }],
   creator: profile.name,
-  keywords: ["Barath Raj S P", "software developer", "portfolio", "computer science", "TrustScan", "DocTranslate", "neuroimaging", "fairness", "Python"],
+  keywords: ["Barath Raj S P", "software developer", "portfolio", "computer science", "EventGuard", "DocTranslate", "backend engineering", "API reliability", "applied machine learning", "Python"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
