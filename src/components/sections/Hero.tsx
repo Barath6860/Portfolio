@@ -22,8 +22,8 @@ function HeroPortrait() {
       <Image
         src="/barath-raj-portrait-outdoors.jpeg"
         alt={`Portrait of ${profile.name}`}
-        width={960}
-        height={1280}
+        width={820}
+        height={1024}
         sizes="(min-width: 1024px) 360px, (min-width: 360px) 320px, calc(100vw - 40px)"
         preload
         className="hero-portrait h-auto w-full rounded-2xl"
